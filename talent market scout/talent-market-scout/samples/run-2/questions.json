@@ -1,0 +1,10 @@
+{
+  "questions": [
+    "'Engineer' could be software, civil, mechanical or another type. Which type of Engineer?",
+    "'Texas' is a whole state/country. Which city should we focus on?"
+  ],
+  "answers": {
+    "'Engineer' could be software, civil, mechanical or another type. Which type of Engineer?": "Software Engineer",
+    "'Texas' is a whole state/country. Which city should we focus on?": "Austin"
+  }
+}

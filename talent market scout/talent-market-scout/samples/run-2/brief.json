@@ -1,0 +1,39 @@
+{
+  "summary": "For Mechanical Civil Software Engineer in Austin, we found 3 postings. Pay: median 800,000 USD, middle 50% 775,000-825,000. 67% of postings disclose pay. Top skills are sql, excel, python, r, power bi. Outlook is Hard to fill.",
+  "insights": [
+    {
+      "finding": "Demand: 3 relevant postings found in Austin. Top employers: Example Fintech, Example SaaS, Example Retail",
+      "confidence": "Low",
+      "postings_count": 3
+    },
+    {
+      "finding": "Pay: median 800,000 USD, middle 50% 775,000-825,000. 67% of postings disclose pay.",
+      "confidence": "Low",
+      "postings_count": 2
+    },
+    {
+      "finding": "Top skills (counted once per posting): sql (3), excel (2), python (2), r (2), power bi (2)",
+      "confidence": "Low",
+      "postings_count": 3
+    }
+  ],
+  "recommendations": [
+    "Suggested title: Mechanical Civil Software Engineer",
+    "Suggested band: USD 775,000 - 825,000 (median 800,000, middle 50%)",
+    "Lead JD with: sql, excel, python, r, power bi"
+  ],
+  "hiring_outlook": "Hard to fill",
+  "outlook_reason": "Only 3 postings found - thin evidence, likely scarce or niche.",
+  "run_notes": [
+    "Intake: role=Engineer location=Texas",
+    "Clarified: questions=[\"'Engineer' could be software, civil, mechanical or another type. Which type of Engineer?\", \"'Texas' is a whole state/country. Which city should we focus on? Or whole region is OK?\"] answers={'answers': {\"'Engineer' could be software, civil, mechanical or another type. Which type of Engineer?\": 'Software Engineer', \"'Texas' is a whole state/country. Which city should we focus on? Or whole region is OK?\": 'Austin'}}",
+    "Search plan: {'title_variants': ['Mechanical Civil Software Engineer', 'Mechanical Civil Software Engineer Engineer', 'Junior Mechanical Civil Software Engineer'], 'location': 'Austin', 'max_days_old': 30, 'target_postings': 40, 'reasoning': 'Fallback plan: base title + business/junior variants'}",
+    "Fetched 3 deduped postings from variants ['Mechanical Civil Software Engineer', 'Mechanical Civil Software Engineer Engineer', 'Junior Mechanical Civil Software Engineer'], tool_calls=[]",
+    "Broadened: max_days_old=60, added base title variant",
+    "Fetched 3 deduped postings from variants ['Mechanical Civil Software Engineer', 'Mechanical Civil Software Engineer Engineer', 'Junior Mechanical Civil Software Engineer'], tool_calls=[]",
+    "Broadened: max_days_old=60, added base title variant",
+    "Fetched 3 deduped postings from variants ['Mechanical Civil Software Engineer', 'Mechanical Civil Software Engineer Engineer', 'Junior Mechanical Civil Software Engineer'], tool_calls=[]",
+    "Analysed 3 postings in 1 batches",
+    "Postings analysed: 3, Batches: 1, Currency: USD"
+  ]
+}

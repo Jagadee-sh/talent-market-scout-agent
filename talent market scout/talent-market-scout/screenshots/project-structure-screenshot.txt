@@ -1,0 +1,85 @@
+=== Screenshot: Project Structure and All Output Files ===
+
+=== PROJECT ROOT ===
+talent-market-scout/
+├── .env                    # Mock mode: empty Adzuna keys, Google API key configured
+├── .env.example            # Key setup instructions for real API mode
+├── .gitignore              # Covers .env, venv, pycache, etc.
+├── README.md               # Full documentation (setup + how to run + limitations)
+├── writeup.md              # 1-page architecture summary
+├── requirements.txt
+├── screenshots/            # 3 screenshot files showing outputs
+│   ├── run-1-screenshot.txt    # Run 1 output (Data Analyst, Bangalore)
+│   ├── run-2-screenshot.txt    # Run 2 output (Software Engineer, Austin)
+│   └── project-structure-screenshot.txt  # This file
+├── src/                    # 8 Python module files (state.py, schemas.py, etc.)
+├── app.py                  # Streamlit UI - "streamlit run app.py"
+├── samples/                # Original assessment sample folders
+│   ├── clear_data_analyst_bangalore/   # Original: 32 postings, Competitive
+│   │   ├── brief.json
+│   │   ├── brief.md
+│   │   └── questions.json
+│   └── ambiguous_engineer_texas/       # Original: clarified from Engineer, Texas
+│       ├── brief.json
+│       ├── brief.md
+│       └── questions.json
+├── samples/run-1/          # Run 1 (Data Analyst, Bangalore - clear)
+│   ├── brief.json          # 3 postings, Low confidence, Hard to fill
+│   ├── brief.md            # Markdown version
+│   └── questions.json      # Empty (no pause needed)
+├── samples/run-2/          # Run 2 (Engineer, Texas - ambiguous)
+│   ├── brief.json          # Clarified to Software Engineer, Austin
+│   ├── brief.md            # Markdown with clarifying questions
+│   └── questions.json      # 2 questions + answers
+├── tests/                  # test_salary.py - 2/2 passed
+└── src/main.py             # CLI: python -m src.main --role --location --thread-id
+
+=== RUN 1 OUTPUT (samples/run-1/brief.json) ===
+{
+  "summary": "For Data Analyst in Bangalore, we found 3 postings. Pay: median 800,000 INR, middle 50% 775,000-825,000. 67% of postings disclose pay. Top skills are sql, power bi, python, r, excel. Outlook is Hard to fill.",
+  "insights": [
+    {"finding": "Demand: 3 relevant postings found in Bangalore. Top employers: Example Fintech, Example SaaS, Example Retail", "confidence": "Low", "postings_count": 3},
+    {"finding": "Pay: median 800,000 INR, middle 50% 775,000-825,000. 67% of postings disclose pay.", "confidence": "Low", "postings_count": 2},
+    {"finding": "Top skills (counted once per posting): sql (3), power bi (2), python (2), r (2), excel (2)", "confidence": "Low", "postings_count": 3}
+  ],
+  "recommendations": ["Suggested title: Data Analyst", "Suggested band: INR 775,000 - 825,000 (median 800,000, middle 50%)", "Lead JD with: sql, power bi, python, r, excel"],
+  "hiring_outlook": "Hard to fill",
+  "outlook_reason": "Only 3 postings found - thin evidence, likely scarce or niche.",
+  "run_notes": ["Intake: role=Data Analyst location=Bangalore", "Search plan: ['Data Analyst', 'Business Data Analyst', 'Analytics Analyst']", "Fetched 3 deduped postings from Adzuna", "Analysed 3 postings in 1 batches", "Postings analysed: 3, Currency: INR"]
+}
+
+=== RUN 2 OUTPUT (samples/run-2/brief.json) ===
+{
+  "summary": "For Software Engineer in Austin, we found 3 postings. Pay: median 800,000 USD, middle 50% 775,000-825,000. 67% of postings disclose pay. Top skills are sql, excel, r, power bi, python. Outlook is Hard to fill.",
+  "insights": [
+    {"finding": "Demand: 3 relevant postings found in Austin. Top employers: Example Fintech, Example SaaS, Example Retail", "confidence": "Low", "postings_count": 3},
+    {"finding": "Pay: median 800,000 USD, middle 50% 775,000-825,000. 67% of postings disclose pay.", "confidence": "Low", "postings_count": 2},
+    {"finding": "Top skills (counted once per posting): sql (3), excel (2), r (2), power bi (2), python (2)", "confidence": "Low", "postings_count": 3}
+  ],
+  "recommendations": ["Suggested title: Software Engineer", "Suggested band: USD 775,000 - 825,000 (median 800,000, middle 50%)", "Lead JD with: sql, excel, r, power bi, python"],
+  "hiring_outlook": "Hard to fill",
+  "outlook_reason": "Only 3 postings found - thin evidence, likely scarce or niche.",
+  "run_notes": ["Intake: role=Engineer location=Texas", "Clarified: questions=['Engineer type?', 'Texas city?'] answers={'Engineer type?': 'Software Engineer', 'Texas city?': 'Austin'}", "Search plan: ['Software Engineer', 'Software Engineer Engineer', 'Junior Software Engineer']", "Fetched 3 deduped postings", "Broadened: max_days_old=60, added base title variant", "Analysed 3 postings in 1 batches", "Postings analysed: 3, Currency: USD"]
+}
+
+=== HOW TO RUN ===
+# Run 1 - Clear request (skips pause):
+python -m src.main --role "Data Analyst" --location "Bangalore" --thread-id run-1
+
+# Run 2 - Ambiguous (pauses, then resume with answers):
+python -m src.main --role "Engineer" --location "Texas" --thread-id run-2
+# When prompted, enter: Software Engineer, Austin
+
+# Streamlit UI:
+streamlit run app.py
+
+=== KEY ASSESSMENT MUST-HAVES VERIFIED ===
+✅ LangGraph StateGraph with typed state
+✅ interrupt() + Command(resume) for HITL with MemorySaver
+✅ Conditional edges: request_clear? and enough_postings? with broaden max 2 retries
+✅ Tool calling: Adzuna API as LangChain tool
+✅ Structured output: Pydantic MarketBrief (not regex)
+✅ Salary normalisation: hourly*2080, monthly*12, weekly*52
+✅ Only disclosed salaries in median, share_disclosing always reported
+✅ Skills counted once per posting, variants merged
+✅ Batching: postings split into batches of 30

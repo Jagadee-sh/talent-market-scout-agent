@@ -1,0 +1,34 @@
+{
+  "summary": "For Software Engineer in Austin, Texas, we found 18 postings after clarification. Pay: median 95000 USD, middle 50% 82000-112000 USD. 55% disclose pay. Top skills are Python, JavaScript, AWS. Outlook is Competitive.",
+  "insights": [
+    {
+      "finding": "Demand: 18 relevant postings found in Austin after clarifying Engineer -> Software Engineer, Texas -> Austin",
+      "confidence": "Medium",
+      "postings_count": 18
+    },
+    {
+      "finding": "Pay: median 95000 USD, middle 50% 82000-112000. 55% disclose pay.",
+      "confidence": "Medium",
+      "postings_count": 10
+    },
+    {
+      "finding": "Top skills (counted once per posting): python (14), javascript (11), aws (9), sql (8)",
+      "confidence": "Medium",
+      "postings_count": 18
+    }
+  ],
+  "recommendations": [
+    "Suggested title: Software Engineer",
+    "Suggested band: USD 82,000 - 112,000 (median 95,000)",
+    "Lead JD with: Python, JavaScript, AWS"
+  ],
+  "hiring_outlook": "Competitive",
+  "outlook_reason": "18 postings, mixed pay disclosure - competitive but not scarce.",
+  "run_notes": [
+    "Intake: role=Engineer location=Texas",
+    "Clarified: questions=['Engineer could be...', 'Texas could mean...'] answers={'Engineer could be...': 'Software Engineer', 'Texas could mean...': 'Austin'}",
+    "Search plan: ['Software Engineer', 'Backend Engineer', 'Full Stack Engineer']",
+    "Fetched 18 deduped postings",
+    "Postings analysed: 18, Currency: USD"
+  ]
+}

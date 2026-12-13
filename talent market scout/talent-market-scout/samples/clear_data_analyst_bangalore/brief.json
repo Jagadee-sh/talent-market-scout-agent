@@ -1,0 +1,35 @@
+{
+  "summary": "For Data Analyst in Bangalore, we found 32 postings. Pay: median 850,000 INR, middle 50% 700,000-1,050,000 INR. 68% of postings disclose pay. Top skills are SQL, Python, Power BI. Outlook is Competitive.",
+  "insights": [
+    {
+      "finding": "Demand: 32 relevant postings found in Bangalore. Top employers: Example Fintech, Example SaaS, Example Retail",
+      "confidence": "High",
+      "postings_count": 32
+    },
+    {
+      "finding": "Pay: median 850,000 INR, middle 50% 700,000-1,050,000. 68% of postings disclose pay.",
+      "confidence": "High",
+      "postings_count": 22
+    },
+    {
+      "finding": "Top skills (counted once per posting): sql (28), python (24), power bi (21), excel (19), tableau (12)",
+      "confidence": "High",
+      "postings_count": 32
+    }
+  ],
+  "recommendations": [
+    "Suggested title: Data Analyst",
+    "Suggested band: INR 700,000 - 1,050,000 (median 850,000, middle 50%)",
+    "Lead JD with: SQL, Python, Power BI"
+  ],
+  "hiring_outlook": "Competitive",
+  "outlook_reason": "32 postings with solid pay disclosure - many employers chasing same profile.",
+  "run_notes": [
+    "Intake: role=Data Analyst location=Bangalore",
+    "Search plan: ['Data Analyst', 'Business Data Analyst', 'Analytics Analyst']",
+    "Fetched 32 deduped postings from Adzuna",
+    "Analysed 32 postings in 2 batches",
+    "Postings analysed: 32, Currency: INR",
+    "No clarifying pause needed - request was clear"
+  ]
+}
